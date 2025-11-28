@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<button onclick="wrong()">Los préstamos futuros</button>
+<button onclick="wrong()">La asistencia del mes anterior</button>
+</div>
+</div>
+
+
+<!-- Level 5 -->
+<div class="level" id="level5">
+<h2>Nivel 5: Cierre</h2>
+<p>¿Qué se hace para cerrar esta fase del procedimiento?</p>
+<div class="options">
+<button onclick="wrong()">Repartir utilidades</button>
+<button onclick="correct(5)">Confirmar que todas las compras fueron registradas correctamente</button>
+<button onclick="wrong()">Elegir un nuevo tesorero</button>
+<button onclick="wrong()">Contar el dinero social</button>
+</div>
+</div>
+
+
+<button id="next" onclick="nextLevel()">Siguiente Nivel</button>
+<p id="result"></p>
+</div>
+
+
+<script>
+let current = 0;
+const totalLevels = 5;
+
+
+function startGame() {
+document.getElementById("intro").style.display = "none";
+nextLevel();
+}
+
+
+function nextLevel() {
+document.getElementById("result").innerText = "";
+document.getElementById("next").style.display = "none";
+
+
+if (current > 0) {
+document.getElementById(`level${current}`).style.display = "none";
+}
+
+
+current++;
+
+
+if (current <= totalLevels) {
+document.getElementById(`level${current}`).style.display = "block";
+} else {
+document.getElementById("game").innerHTML = "<h1>¡Felicidades!</h1><p>Completaste todos los niveles del Procedimiento S4T.</p>";
+}
+}
+
+
+function correct(level) {
+document.getElementById("result").innerText = "✔ ¡Correcto!";
+document.getElementById("next").style.display = "block";
+}
+
+
+function wrong() {
+document.getElementById("result").innerText = "✘ Respuesta incorrecta. Intenta de nuevo.";
+}
+
+
+startGame();
+</script>
+</body>
+</html>
